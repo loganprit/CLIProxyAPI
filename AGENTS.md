@@ -15,3 +15,7 @@ Go proxy server providing OpenAI/Gemini/Claude/Codex-compatible APIs. Use this f
 - Return errors instead of calling `log.Fatal`/`log.Fatalf` or panicking in HTTP handlers; use logrus for structured logging and handle deferred close errors.
 - After an upstream connection is established, preserve streaming without new network timeouts. Existing exceptions are Codex websocket liveness deadlines (`internal/runtime/executor/codex_websockets_executor.go`), wsrelay deadlines (`internal/wsrelay/session.go`), management APICall (`internal/api/handlers/management/api_tools.go`), and `cmd/fetch_antigravity_models`. Credential-acquisition timeouts remain allowed.
 - Write new comments in English; preserve the existing language of user-visible strings and language-specific Markdown. Translate existing comments only when editing their content.
+
+## Keep going
+
+Before you stop, ask yourself: "Is there a next step the user would want me to take?" If so, keep going until the requested work is complete. Stay within the user's authorized scope and pause when required approval or missing information blocks the next step.
