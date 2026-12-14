@@ -10,12 +10,8 @@ Go proxy server providing OpenAI/Gemini/Claude/Codex-compatible APIs. Use this f
 ## Runtime constraints
 
 - Preserve the thinking pipeline: suffix parsing overrides the body, normalization and validation produce canonical `ThinkingConfig`, and `ProviderApplier` translates it per provider. See `internal/thinking/` when changing reasoning behavior.
-- `internal/runtime/executor/` contains executors and their unit tests; put supporting helpers in `internal/runtime/executor/helps/`.
-- Keep translator fixes scoped to the fault; unrelated changes elsewhere are not required to make a translator fix acceptable in this fork.
+- Put new executor support code (anything that isn't an executor or its tests) in `internal/runtime/executor/helps/`.
+- Keep translator fixes scoped to the fault; a change confined to `internal/translator/` is fine.
 - Return errors instead of calling `log.Fatal`/`log.Fatalf` or panicking in HTTP handlers; use logrus for structured logging and handle deferred close errors.
-- After an upstream connection is established, preserve streaming without new network timeouts. Existing exceptions are Codex websocket liveness deadlines (`internal/runtime/executor/codex_websockets_executor.go`), wsrelay deadlines (`internal/wsrelay/session.go`), management APICall (`internal/api/handlers/management/api_tools.go`), and `cmd/fetch_antigravity_models`. Credential-acquisition timeouts remain allowed.
+- After an upstream connection is established, preserve streaming without new network timeouts. Existing exceptions are Codex websocket liveness deadlines (`internal/runtime/executor/codex_websockets_executor.go`), wsrelay deadlines (`internal/wsrelay/session.go`), management APICall (`internal/api/handlers/management/api_tools.go`), `cmd/fetch_antigravity_models`, and the remote model catalog fetch timeout (`modelsFetchTimeout` in `internal/registry/model_updater.go`, also used by `codex_client_models_updater.go`). Credential-acquisition timeouts remain allowed.
 - Write new comments in English; preserve the existing language of user-visible strings and language-specific Markdown. Translate existing comments only when editing their content.
-
-## Keep going
-
-Before you stop, ask yourself: "Is there a next step the user would want me to take?" If so, keep going until the requested work is complete. Stay within the user's authorized scope and pause when required approval or missing information blocks the next step.
